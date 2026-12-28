@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Forever Green Lawn & Landscape — concept preview</title>
+<style>
+  :root { --green:#2f6b2f; --green-2:#3f8f3a; --lime:#a4c639; --ink:#1d2a1d; --muted:#5b6b5b; --bg:#f6f8f3; --line:#e2e8dc; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
+  a { color:inherit; text-decoration:none; }
+  .preview { background:#fff8db; color:#6b5300; font-size:13px; text-align:center; padding:7px 12px; }
+  .top { background:var(--ink); color:#dfe8d6; font-size:14px; }
+  .top .wrap { display:flex; justify-content:space-between; gap:12px; padding:8px 20px; flex-wrap:wrap; }
+  .wrap { max-width:1140px; margin:0 auto; }
+  header { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; color:var(--green); }
+  .logo small { display:block; font-weight:600; font-size:11px; letter-spacing:.14em; color:var(--muted); text-transform:uppercase; }
+  nav { display:flex; gap:26px; font-weight:600; font-size:15px; }
+  nav a:hover { color:var(--green-2); }
+  .btn { display:inline-flex; align-items:center; gap:8px; background:var(--green); color:#fff; padding:12px 20px; border-radius:10px; font-weight:700; font-size:15px; border:0; cursor:pointer; }
+  .btn:hover { background:var(--green-2); }
+  .btn.light { background:#fff; color:var(--green); }
+  .btn.ghost { background:transparent; border:2px solid rgba(255,255,255,.7); }
+  .hero { position:relative; color:#fff; padding:90px 20px 110px; background:
+      linear-gradient(115deg, rgba(20,45,20,.92) 0%, rgba(31,80,31,.78) 55%, rgba(70,120,40,.55) 100%),
+      repeating-linear-gradient(100deg, #3c7d34 0 14px, #44893b 14px 28px); overflow:hidden; }
+  .hero::after { content:""; position:absolute; left:-5%; right:-5%; bottom:-60px; height:120px; background:#fff; border-radius:50% 50% 0 0; }
+  .hero .wrap { position:relative; z-index:1; }
+  .badge { display:inline-block; background:rgba(164,198,57,.18); border:1px solid rgba(164,198,57,.6); color:#e6f3c2; font-size:13px; font-weight:700; padding:6px 12px; border-radius:999px; margin-bottom:18px; }
+  .hero h1 { font-size:clamp(34px,5.4vw,58px); line-height:1.05; max-width:15ch; letter-spacing:-.01em; }
+  .hero p { margin-top:18px; font-size:18px; max-width:52ch; color:#e3eedb; }
+  .cta { display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; }
+  .trust { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:-30px auto 0; position:relative; z-index:2; padding:0 20px; }
+  .trust div { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; text-align:center; box-shadow:0 10px 30px rgba(30,60,30,.08); }
+  .trust b { display:block; font-size:26px; color:var(--green); }
+  .trust span { font-size:13px; color:var(--muted); }
+  section { padding:80px 20px; }
+  .head { text-align:center; margin-bottom:40px; }
+  .head p.k { color:var(--green-2); font-weight:800; font-size:13px; letter-spacing:.16em; text-transform:uppercase; }
+  .head h2 { font-size:clamp(26px,3.6vw,38px); margin-top:6px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .card { border:1px solid var(--line); border-radius:16px; padding:26px; background:#fff; transition:transform .2s, box-shadow .2s; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 16px 36px rgba(30,60,30,.10); }
+  .ico { width:46px; height:46px; border-radius:12px; display:grid; place-items:center; background:#eef5e6; font-size:24px; margin-bottom:14px; }
+  .card h3 { font-size:19px; margin-bottom:8px; }
+  .card p { color:var(--muted); font-size:15px; }
+  .card ul { margin-top:12px; padding-left:18px; color:var(--ink); font-size:14.5px; }
+  .alt { background:var(--bg); }
+  .about { display:grid; grid-template-columns:1.1fr .9fr; gap:50px; align-items:center; }
+  .about h2 { font-size:clamp(26px,3.4vw,36px); margin-bottom:14px; }
+  .about p { color:var(--muted); margin-bottom:12px; }
+  .checks { list-style:none; margin-top:16px; display:grid; gap:10px; }
+  .checks li::before { content:"✓"; color:#fff; background:var(--green-2); width:22px; height:22px; border-radius:50%; display:inline-grid; place-items:center; font-size:13px; margin-right:10px; }
+  .panel { background:linear-gradient(160deg,var(--green),#244f24); color:#fff; border-radius:20px; padding:34px; }
+  .panel h3 { font-size:22px; margin-bottom:10px; }
+  .panel p { color:#d9e7cf; }
+  .areas { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .areas span { background:rgba(255,255,255,.12); padding:6px 12px; border-radius:999px; font-size:14px; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; counter-reset:s; }
+  .steps div { padding:24px; border-radius:16px; background:#fff; border:1px solid var(--line); }
+  .steps div::before { counter-increment:s; content:counter(s); display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--lime); color:var(--ink); font-weight:800; margin-bottom:12px; }
+  .estimate { display:grid; grid-template-columns:.9fr 1.1fr; gap:40px; align-items:start; }
+  form { background:#fff; border:1px solid var(--line); border-radius:18px; padding:28px; box-shadow:0 14px 40px rgba(30,60,30,.08); }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  label { display:block; font-size:13px; font-weight:700; margin:12px 0 6px; }
+  input, textarea { width:100%; padding:12px 14px; border:1px solid #cfd8c6; border-radius:10px; font:inherit; font-size:15px; }
+  input:focus, textarea:focus { outline:2px solid var(--lime); border-color:transparent; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chips label { margin:0; font-weight:600; font-size:14px; border:1px solid #cfd8c6; border-radius:999px; padding:8px 12px; cursor:pointer; user-select:none; }
+  .chips input { display:none; }
+  .chips label:has(input:checked) { background:var(--green); color:#fff; border-color:var(--green); }
+  .ok { display:none; text-align:center; padding:30px 10px; }
+  .ok b { font-size:22px; color:var(--green); display:block; margin-bottom:6px; }
+  footer { background:var(--ink); color:#cdd9c3; padding:40px 20px; font-size:14px; }
+  footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .callbar { display:none; }
+  @media (max-width:860px) {
+    nav { display:none; }
+    .trust { grid-template-columns:repeat(2,1fr); }
+    .grid, .steps, .about, .estimate { grid-template-columns:1fr; }
+    .row { grid-template-columns:1fr; }
+    .hero { padding:60px 20px 100px; }
+    .callbar { display:flex; position:fixed; bottom:0; left:0; right:0; z-index:20; background:#fff; border-top:1px solid var(--line); padding:10px; gap:10px; }
+    .callbar a { flex:1; justify-content:center; }
+    body { padding-bottom:70px; }
+  }
+</style>
+</head>
+<body>
+<div class="preview">Concept preview made for Forever Green Lawn &amp; Landscape. This is not the official website.</div>
+<div class="top"><div class="wrap"><span>📍 Serving Essexville, Bay City &amp; the Tri-Cities</span><a href="tel:+19898921040">📞 (989) 892-1040</a></div></div>
+<header><div class="wrap">
+  <a href="#" class="logo">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 6 16h6l-7 9h9v7h6v-7h9l-7-9h6z" fill="#2f6b2f"/></svg>
+    <span>Forever Green<small>Lawn &amp; Landscape</small></span>
+  </a>
+  <nav><a href="#services">Services</a><a href="#about">About</a><a href="#how">How it works</a><a href="#estimate">Free estimate</a></nav>
+  <a class="btn" href="#estimate">Get a free estimate</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="badge">Family business · Bay County since 1992</span>
+  <h1>A lawn the whole street notices.</h1>
+  <p>Weekly mowing, seasonal cleanups and custom landscaping for homes and businesses across the Great Lakes Bay Region. Well-kept equipment, on-time crews, honest quotes.</p>
+  <div class="cta"><a class="btn light" href="#estimate">Get my free estimate</a><a class="btn ghost" href="tel:+19898921040">Call (989) 892-1040</a></div>
+</div></section>
+
+<div class="wrap trust">
+  <div><b>30+</b><span>years in Bay County</span></div>
+  <div><b>Free</b><span>no-obligation estimates</span></div>
+  <div><b>Home &amp; Commercial</b><span>properties of any size</span></div>
+  <div><b>Local</b><span>Essexville-based crew</span></div>
+</div>
+
+<section id="services"><div class="wrap">
+  <div class="head"><p class="k">What we do</p><h2>Lawn care and landscaping, start to finish</h2></div>
+  <div class="grid">
+    <div class="card"><div class="ico">🌱</div><h3>Lawn Care</h3><p>Healthy, even turf all season long.</p><ul><li>Weekly or bi-weekly mowing</li><li>Weed removal</li><li>Lawn renovation</li></ul></div>
+    <div class="card"><div class="ico">🍂</div><h3>Spring &amp; Fall Cleanup</h3><p>Season-ready property without giving up your weekend.</p><ul><li>Leaf &amp; brush removal</li><li>Seasonal yard cleanup</li><li>Bed edging</li></ul></div>
+    <div class="card"><div class="ico">🌳</div><h3>Landscaping</h3><p>Maintain what you have, or start from scratch.</p><ul><li>Design &amp; build</li><li>Planting &amp; mulch</li><li>Hedge trimming</li></ul></div>
+    <div class="card"><div class="ico">🌼</div><h3>Plants, Soil &amp; Mulch</h3><p>The right plants and materials for Michigan seasons.</p></div>
+    <div class="card"><div class="ico">🏢</div><h3>Commercial Maintenance</h3><p>Reliable scheduled care for offices, retail and rentals.</p></div>
+    <div class="card"><div class="ico">📋</div><h3>Any Budget</h3><p>Custom outdoor projects sized to your budget and space.</p></div>
+  </div>
+</div></section>
+
+<section id="about" class="alt"><div class="wrap about">
+  <div>
+    <p class="head k" style="text-align:left;margin:0 0 6px;color:var(--green-2);font-weight:800;font-size:13px;letter-spacing:.16em">ABOUT US</p>
+    <h2>Trusted by Bay County homeowners for over 30 years</h2>
+    <p>Since 1992, Forever Green Lawn &amp; Landscape has cared for homes and businesses in and around Bay County. We specialise in lawn conservation and landscapes that look good for years, not weeks.</p>
+    <p>From the first idea to the final walk-through, you get careful work, done on time, by a crew that takes pride in it.</p>
+    <ul class="checks"><li>Top-of-the-line, well-maintained equipment</li><li>Clear quotes before any work starts</li><li>Residential and commercial</li></ul>
+  </div>
+  <div class="panel"><h3>Where we work</h3><p>Based in Essexville, serving the Tri-Cities and surrounding areas.</p>
+    <div class="areas"><span>Essexville</span><span>Bay City</span><span>Saginaw</span><span>Midland</span><span>Hampton Twp</span><span>Bangor Twp</span><span>Auburn</span></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="head"><p class="k">How it works</p><h2>Three simple steps</h2></div>
+  <div class="steps">
+    <div><h3>Request an estimate</h3><p style="color:var(--muted)">Tell us what you need in 60 seconds, or just call.</p></div>
+    <div><h3>We visit &amp; quote</h3><p style="color:var(--muted)">We look at your property and give you a clear price.</p></div>
+    <div><h3>Enjoy your yard</h3><p style="color:var(--muted)">We do the work on schedule. You get the curb appeal.</p></div>
+  </div>
+</div></section>
+
+<section id="estimate" class="alt"><div class="wrap estimate">
+  <div>
+    <p class="k" style="color:var(--green-2);font-weight:800;font-size:13px;letter-spacing:.16em">FREE ESTIMATE</p>
+    <h2 style="font-size:clamp(26px,3.4vw,36px);margin:6px 0 12px">Get a price for your property</h2>
+    <p style="color:var(--muted)">Pick the services you're interested in and we'll be in touch to set up a quick visit. Prefer to talk? Call <a href="tel:+19898921040" style="color:var(--green);font-weight:700">(989) 892-1040</a>.</p>
+  </div>
+  <form id="f" novalidate>
+    <div id="fields">
+      <div class="row"><div><label>Name</label><input name="n" required></div><div><label>Phone</label><input name="p" type="tel" required></div></div>
+      <label>Address</label><input name="a" placeholder="Street, city">
+      <label>Services</label>
+      <div class="chips">
+        <label><input type="checkbox">Weekly mowing</label><label><input type="checkbox">Bi-weekly mowing</label><label><input type="checkbox">Weed removal</label>
+        <label><input type="checkbox">Leaf &amp; brush removal</label><label><input type="checkbox">Seasonal cleanup</label><label><input type="checkbox">Mulch</label>
+        <label><input type="checkbox">Planting</label><label><input type="checkbox">Bed edging</label><label><input type="checkbox">Hedge trimming</label>
+        <label><input type="checkbox">Design &amp; build</label><label><input type="checkbox">Commercial maintenance</label>
+      </div>
+      <label>Anything else?</label><textarea name="m" rows="3"></textarea>
+      <button class="btn" style="margin-top:16px;width:100%;justify-content:center">Request my free estimate</button>
+    </div>
+    <div class="ok" id="ok"><b>Thanks! We'll call you soon.</b>(Demo form: in the live site this would email the request to you.)</div>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><div><b style="color:#fff">Forever Green Lawn &amp; Landscape</b><br>P.O. Box 1, Essexville, MI · (989) 892-1040</div><div>Concept preview · © 2026</div></div></footer>
+<div class="callbar"><a class="btn" href="tel:+19898921040">📞 Call</a><a class="btn light" style="border:2px solid var(--green)" href="#estimate">Free estimate</a></div>
+<script>
+document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); const n = e.target.n.value.trim(), p = e.target.p.value.trim();
+  if (!n || !p) { alert('Please add your name and phone.'); return; } document.getElementById('fields').style.display = 'none'; document.getElementById('ok').style.display = 'block'; });
+</script>
+</body>
+</html>
