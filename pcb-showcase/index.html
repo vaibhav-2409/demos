@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PCB Projects - showcase demo</title>
+<style>
+  :root { --bg:#0d1512; --panel:#14201b; --line:#24372e; --text:#e6efe9; --muted:#93a89c; --accent:#d4a72c; }
+  * { box-sizing:border-box }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text) }
+  .demo { background:#2a2412; color:#f3d98b; text-align:center; font-size:13px; padding:7px 10px }
+  header { padding:42px 20px 18px; max-width:1100px; margin:auto }
+  h1 { margin:0 0 6px; font-size:clamp(26px,4vw,38px); letter-spacing:-.5px }
+  h1 span { color:var(--accent) }
+  .sub { color:var(--muted); margin:0 }
+  .bar { max-width:1100px; margin:auto; padding:10px 20px; display:flex; gap:10px; flex-wrap:wrap; align-items:center }
+  .bar input { flex:1 1 220px; background:var(--panel); border:1px solid var(--line); color:var(--text); padding:10px 12px; border-radius:8px; font-size:15px }
+  .chip { background:var(--panel); border:1px solid var(--line); color:var(--muted); padding:8px 12px; border-radius:20px; cursor:pointer; font-size:14px }
+  .chip.on { background:var(--accent); color:#1a1405; border-color:var(--accent); font-weight:600 }
+  .count { color:var(--muted); font-size:14px; max-width:1100px; margin:4px auto 0; padding:0 20px }
+  main { max-width:1100px; margin:auto; padding:14px 20px 50px; display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:18px }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; cursor:pointer; transition:transform .15s, border-color .15s; text-align:left; color:inherit; font:inherit; padding:0 }
+  .card:hover, .card:focus-visible { transform:translateY(-3px); border-color:var(--accent); outline:none }
+  .card svg { display:block; width:100%; height:auto }
+  .body { padding:12px 14px 14px }
+  .body h2 { font-size:17px; margin:0 0 4px }
+  .meta { color:var(--muted); font-size:13px; margin-bottom:8px }
+  .tags { display:flex; gap:6px; flex-wrap:wrap }
+  .tag { font-size:12px; padding:3px 8px; border-radius:10px; background:#1d2d26; color:#b9cdc1 }
+  .st { font-size:12px; padding:3px 8px; border-radius:10px; font-weight:600 }
+  .st.Completed { background:#173d28; color:#7fe0a5 } .st.In { background:#3d3417; color:#f0cf6b } .st.Prototype { background:#17303d; color:#7fc8e0 }
+  dialog { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:14px; max-width:720px; width:calc(100% - 30px); padding:0 }
+  dialog::backdrop { background:#000a }
+  .dlg { padding:18px 20px 22px }
+  .dlg h2 { margin:6px 0 4px }
+  .specs { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:14px 0 }
+  .specs div { background:#0f1915; border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px }
+  .specs b { display:block; color:var(--muted); font-size:12px; font-weight:500 }
+  .close { float:right; background:none; border:0; color:var(--muted); font-size:26px; cursor:pointer; line-height:1 }
+  .links a { color:var(--accent); margin-right:14px }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:20px }
+</style>
+</head>
+<body>
+<div class="demo">Concept demo built for a client proposal. Sample projects, not real data.</div>
+<header>
+  <h1>PCB <span>Projects</span></h1>
+  <p class="sub">Boards I have designed, built and tested. Click any board for specs, parts and files.</p>
+</header>
+<div class="bar">
+  <input id="q" type="search" placeholder="Search boards, chips, tools..." aria-label="Search projects">
+  <div id="cats" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+</div>
+<div class="count" id="count"></div>
+<main id="grid"></main>
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<footer>Add or edit a board by changing one entry in <code>projects.json</code>. No database, no build step.</footer>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+// Draws a simple PCB illustration from the project's id, so every board looks different without photos.
+function board(p, w = 400, h = 250) {
+  let seed = [...p.id].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7);
+  const r = () => (seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296;
+  const pads = [], traces = [], chips = [];
+  const nChips = 2 + Math.floor(r() * 3);
+  for (let i = 0; i < nChips; i++) {
+    const cw = 40 + r() * 50, ch = 26 + r() * 40, x = 40 + r() * (w - 120), y = 40 + r() * (h - 110);
+    chips.push(`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="3" fill="#151515"/><text x="${x + cw / 2}" y="${y + ch / 2 + 4}" font-size="9" fill="#888" text-anchor="middle" font-family="monospace">${esc((p.parts[i] || '').split(' ')[0].slice(0, 9))}</text>`);
+    for (let k = 0; k < 4; k++) { const px = x + 6 + k * (cw - 12) / 3; pads.push(`<rect x="${px - 2}" y="${y - 6}" width="4" height="6" fill="#d9b44a"/><rect x="${px - 2}" y="${y + ch}" width="4" height="6" fill="#d9b44a"/>`); }
+  }
+  for (let i = 0; i < 14; i++) {
+    const x1 = 20 + r() * (w - 40), y1 = 20 + r() * (h - 40), x2 = 20 + r() * (w - 40), y2 = 20 + r() * (h - 40);
+    traces.push(`<path d="M${x1} ${y1} H${(x1 + x2) / 2} L${(x1 + x2) / 2 + (y2 - y1) / 4} ${y2} H${x2}" stroke="#ffffff22" stroke-width="2.2" fill="none"/><circle cx="${x2}" cy="${y2}" r="3.5" fill="#d9b44a"/>`);
+  }
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(p.title)} board illustration"><rect width="${w}" height="${h}" fill="#0b120f"/><rect x="10" y="10" width="${w - 20}" height="${h - 20}" rx="10" fill="${esc(p.color)}"/>${traces.join('')}${pads.join('')}${chips.join('')}<circle cx="24" cy="24" r="5" fill="#0b120f"/><circle cx="${w - 24}" cy="24" r="5" fill="#0b120f"/><circle cx="24" cy="${h - 24}" r="5" fill="#0b120f"/><circle cx="${w - 24}" cy="${h - 24}" r="5" fill="#0b120f"/></svg>`;
+}
+let all = [], cat = 'All';
+const grid = document.getElementById('grid'), q = document.getElementById('q');
+function render() {
+  const s = q.value.trim().toLowerCase();
+  const list = all.filter(p => (cat === 'All' || p.category === cat) && (!s || JSON.stringify(p).toLowerCase().includes(s)));
+  document.getElementById('count').textContent = `Showing ${list.length} of ${all.length} boards`;
+  grid.innerHTML = list.map(p => `<button class="card" data-id="${esc(p.id)}">${board(p)}<div class="body"><h2>${esc(p.title)}</h2>
+    <div class="meta">${esc(p.category)} · ${p.layers}-layer · ${esc(p.size)} · ${p.year}</div>
+    <div class="tags"><span class="st ${esc(p.status.split(' ')[0])}">${esc(p.status)}</span>${p.tools.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></div></button>`).join('')
+    || '<p style="color:var(--muted)">No boards match that search.</p>';
+}
+function openP(id) {
+  const p = all.find(x => x.id === id); if (!p) return;
+  document.getElementById('dlgBody').innerHTML = `<button class="close" aria-label="Close" onclick="dlg.close()">×</button>${board(p, 680, 300)}
+    <h2>${esc(p.title)}</h2><div class="meta">${esc(p.category)} · ${esc(p.status)} · ${p.year}</div><p>${esc(p.summary)}</p>
+    <div class="specs"><div><b>Layers</b>${p.layers}</div><div><b>Board size</b>${esc(p.size)}</div><div><b>Tools</b>${p.tools.map(esc).join(', ')}</div><div><b>Key parts</b>${p.parts.map(esc).join(', ')}</div></div>
+    <p style="color:var(--muted)">${esc(p.notes)}</p><div class="links">${Object.entries(p.links).map(([k, v]) => `<a href="${esc(v)}">${esc(k)}</a>`).join('')}</div>`;
+  dlg.showModal(); history.replaceState(null, '', '#' + id);
+}
+grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openP(c.dataset.id); });
+q.addEventListener('input', render);
+dlg.addEventListener('close', () => history.replaceState(null, '', location.pathname));
+fetch('projects.json').then(r => r.json()).then(d => {
+  all = d;
+  const cats = ['All', ...new Set(d.map(p => p.category))];
+  const box = document.getElementById('cats');
+  box.innerHTML = cats.map(c => `<button class="chip${c === 'All' ? ' on' : ''}">${esc(c)}</button>`).join('');
+  box.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cat = b.textContent; box.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); render(); });
+  render();
+  if (location.hash) openP(location.hash.slice(1));
+});
+</script>
+</body>
+</html>
