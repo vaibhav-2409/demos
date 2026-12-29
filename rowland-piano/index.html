@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Concept preview - Rowland Piano Service</title>
+<style>
+  :root { --ink:#1e1a16; --cream:#f7f1e6; --gold:#b98a2e; --wine:#6d2433; --muted:#6c6157; --line:#e4d9c6 }
+  * { box-sizing:border-box }
+  body { margin:0; font-family:Georgia,"Times New Roman",serif; color:var(--ink); background:var(--cream); line-height:1.6 }
+  .demo { background:#2a2412; color:#f3d98b; text-align:center; font:13px/1.4 system-ui,sans-serif; padding:7px 10px }
+  header { background:var(--ink); color:#fff; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:3 }
+  header b { font-size:19px; letter-spacing:.3px }
+  header small { display:block; color:#cbbfa8; font:12px system-ui,sans-serif }
+  .call { background:var(--gold); color:#1e1a16; text-decoration:none; font:700 15px system-ui,sans-serif; padding:10px 14px; border-radius:8px; white-space:nowrap }
+  .hero { background:var(--ink); color:#fff; padding:46px 20px 0; text-align:center; overflow:hidden }
+  .hero h1 { font-size:clamp(30px,6vw,50px); line-height:1.12; margin:0 auto 12px; max-width:780px; font-weight:normal }
+  .hero h1 em { color:var(--gold); font-style:italic }
+  .hero p { color:#d9cfbd; font-size:18px; max-width:620px; margin:0 auto 24px }
+  .btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:34px }
+  .btn { font:700 16px system-ui,sans-serif; text-decoration:none; padding:13px 20px; border-radius:9px; background:var(--gold); color:var(--ink) }
+  .btn.o { background:transparent; color:#fff; border:2px solid #fff6 }
+  .keys { display:flex; height:70px; max-width:760px; margin:auto; position:relative }
+  .keys i { flex:1; background:#fbf8f2; border-right:1px solid #cfc6b6; border-radius:0 0 4px 4px }
+  .keys s { position:absolute; top:0; width:3.4%; height:44px; background:#111; border-radius:0 0 3px 3px }
+  section { max-width:960px; margin:auto; padding:46px 20px }
+  h2 { font-size:30px; font-weight:normal; margin:0 0 6px; color:var(--wine) }
+  .lead { color:var(--muted); margin:0 0 24px; font-size:17px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px }
+  .card h3 { margin:0 0 6px; font-size:19px }
+  .card p { margin:0; color:var(--muted); font-size:16px }
+  .band { background:#efe5d3 }
+  .facts { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:22px }
+  .fact { text-align:center; padding:14px 8px; border-top:3px solid var(--gold) }
+  .fact b { display:block; font-size:clamp(20px,5vw,30px); color:var(--wine); font-weight:normal }
+  .fact span { font:14px system-ui,sans-serif; color:var(--muted) }
+  ul.music { padding-left:20px; margin:0 } ul.music li { margin:6px 0 }
+  .contact { background:var(--wine); color:#fff; text-align:center }
+  .contact h2 { color:#fff }
+  .contact a.big { display:inline-block; color:#fff; font-size:clamp(26px,5vw,38px); text-decoration:none; margin:6px 0 10px }
+  .contact p { color:#ecd9dd }
+  footer { text-align:center; font:13px system-ui,sans-serif; color:var(--muted); padding:22px }
+  @media (max-width:520px) { header small { display:none } .hero p { font-size:16px } }
+</style>
+</head>
+<body>
+<div class="demo">Concept preview by an independent web developer. This is not the official website of Rowland Piano Service.</div>
+<header>
+  <div><b>Rowland Piano Service</b><small>Tulsa &amp; Broken Arrow, Oklahoma</small></div>
+  <a class="call" href="tel:+19186944165">Call (918) 694-4165</a>
+</header>
+
+<div class="hero">
+  <h1>Piano tuning &amp; repair in Tulsa and Broken Arrow <em>since 1974</em></h1>
+  <p>Guaranteed work and free estimates from a technician who has played piano since the age of three.</p>
+  <div class="btns">
+    <a class="btn" href="tel:+19186944165">Call for a free estimate</a>
+    <a class="btn o" href="#services">See services</a>
+  </div>
+  <div class="keys" aria-hidden="true" id="keys"></div>
+</div>
+
+<section id="services">
+  <h2>Piano services</h2>
+  <p class="lead">Serving Tulsa, Broken Arrow and the surrounding area.</p>
+  <div class="grid">
+    <div class="card"><h3>Tuning</h3><p>Regular tuning to keep your piano sounding its best.</p></div>
+    <div class="card"><h3>Repairs</h3><p>Repairs to get your piano playing properly again, with guaranteed work.</p></div>
+    <div class="card"><h3>Appraisals</h3><p>Repair appraisals so you know what a piano needs before you buy, sell or restore it.</p></div>
+    <div class="card"><h3>Free estimates</h3><p>Call and describe the problem, and you'll get an honest estimate at no cost.</p></div>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>1974</b><span>tuning pianos since</span></div>
+    <div class="fact"><b>Free</b><span>estimates</span></div>
+    <div class="fact"><b>Guaranteed</b><span>work</span></div>
+  </div>
+</section>
+
+<div class="band"><section>
+  <h2>"Ragtime Bill" &mdash; music &amp; performances</h2>
+  <p class="lead">Ragtime pianist, theatre organist, composer and arranger.</p>
+  <div class="grid">
+    <div class="card"><h3>Ragtime</h3><p>Two wins at the Rag Composition Contest of the Scott Joplin International Ragtime Festival (1975 and 1999), and the CD "30 Years of Ragtime".</p></div>
+    <div class="card"><h3>Silent movies</h3><p>Live piano and theatre organ accompaniment for silent film showings in Tulsa.</p></div>
+    <div class="card"><h3>Programs</h3><p>Hour-long music programs for residential care facilities in the Tulsa area.</p></div>
+    <div class="card"><h3>Church music</h3><p>Choral anthems published by Abingdon Press, plus brass arrangements from the "Solid Brass" quintet.</p></div>
+  </div>
+  <p style="margin-top:20px">Published anthems include:</p>
+  <ul class="music"><li>In His Own Sweet Time</li><li>Jesus Is As Good As It Gets</li><li>A Quiet Place With God</li><li>Can't Stop Praising His Name</li></ul>
+</section></div>
+
+<div class="contact"><section>
+  <h2>Book a tuning or ask a question</h2>
+  <a class="big" href="tel:+19186944165">(918) 694-4165</a>
+  <p>or email <a href="mailto:ragtimebill@gmail.com" style="color:#fff">ragtimebill@gmail.com</a></p>
+</section></div>
+
+<footer>Concept preview only. Text based on the information on ragtimebill.com.</footer>
+
+<script>
+  const k = document.getElementById('keys');
+  for (let i = 0; i < 21; i++) k.appendChild(document.createElement('i'));
+  [1, 2, 4, 5, 6, 8, 9, 11, 12, 13, 15, 16, 18, 19, 20].forEach(n => { const s = document.createElement('s'); s.style.left = (n / 21 * 100 - 1.7) + '%'; k.appendChild(s); });
+</script>
+</body>
+</html>
