@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Neuro Nook - ADHD &amp; autism resources (concept demo)</title>
+<style>
+  :root { --bg:#fbf7f0; --card:#fff; --ink:#22313a; --muted:#64737c; --line:#e7dfd2; --teal:#2f7d74; --teal2:#e3f1ee; --peach:#f0a37a; --sun:#f4c95d; }
+  * { box-sizing:border-box }
+  body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55 }
+  a { color:var(--teal) }
+  .demo { background:#22313a; color:#f4e6c6; text-align:center; font-size:13px; padding:7px 10px }
+  nav { position:sticky; top:0; z-index:5; background:#fbf7f0ee; backdrop-filter:blur(6px); border-bottom:1px solid var(--line) }
+  .nav { max-width:1080px; margin:auto; display:flex; align-items:center; gap:18px; padding:12px 20px }
+  .logo { font-weight:800; font-size:20px; letter-spacing:-.3px; margin-right:auto; display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink) }
+  .logo i { width:26px; height:26px; border-radius:50%; background:conic-gradient(var(--teal) 0 40%, var(--peach) 0 70%, var(--sun) 0); display:inline-block }
+  .nav a.l { text-decoration:none; color:var(--muted); font-weight:600; font-size:15px }
+  .nav a.l:hover { color:var(--ink) }
+  .cartbtn { background:var(--ink); color:#fff; border:0; border-radius:20px; padding:8px 14px; font-weight:600; cursor:pointer; font-size:14px }
+  .cartbtn b { background:var(--sun); color:var(--ink); border-radius:10px; padding:0 7px; margin-left:4px }
+  .wrap { max-width:1080px; margin:auto; padding:0 20px }
+  .hero { display:grid; grid-template-columns:1.2fr 1fr; gap:30px; align-items:center; padding:54px 0 40px }
+  .hero h1 { font-size:clamp(30px,4.6vw,48px); line-height:1.1; margin:0 0 14px; letter-spacing:-1px }
+  .hero h1 em { font-style:normal; color:var(--teal) }
+  .hero p { color:var(--muted); font-size:18px; margin:0 0 22px }
+  .btn { display:inline-block; background:var(--teal); color:#fff; border:0; border-radius:10px; padding:12px 18px; font-weight:700; font-size:15px; cursor:pointer; text-decoration:none }
+  .btn.ghost { background:transparent; color:var(--ink); border:2px solid var(--ink) }
+  .btn:hover { filter:brightness(1.07) }
+  .art { aspect-ratio:1/0.85; border-radius:24px; background:var(--teal2); position:relative; overflow:hidden }
+  .art span { position:absolute; border-radius:50%; opacity:.9 }
+  section { padding:34px 0 }
+  h2 { font-size:28px; margin:0 0 6px; letter-spacing:-.5px }
+  .lead { color:var(--muted); margin:0 0 22px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; display:flex; flex-direction:column }
+  .card h3 { margin:6px 0 6px; font-size:18px }
+  .card p { color:var(--muted); margin:0 0 14px; font-size:15px; flex:1 }
+  .pill { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--teal) }
+  .cover { height:150px; border-radius:12px; margin:-4px -4px 12px; display:flex; align-items:flex-end; padding:12px; color:#fff; font-weight:800; font-size:17px; line-height:1.15 }
+  .price { font-weight:800; font-size:18px }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:10px }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px }
+  .chip { border:1px solid var(--line); background:#fff; border-radius:20px; padding:6px 13px; cursor:pointer; font-size:14px; color:var(--muted) }
+  .chip.on { background:var(--ink); color:#fff; border-color:var(--ink) }
+  .note { background:#fff6e3; border:1px solid #f1dfb5; border-radius:12px; padding:12px 14px; font-size:14px; color:#6b5626 }
+  dialog { border:0; border-radius:18px; padding:0; width:min(620px, calc(100% - 26px)); color:var(--ink) }
+  dialog::backdrop { background:#22313a99 }
+  .dlg { padding:22px 24px 24px }
+  .x { float:right; background:none; border:0; font-size:28px; line-height:1; cursor:pointer; color:var(--muted) }
+  .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin:12px 0 18px }
+  .bar i { display:block; height:100%; background:var(--teal); transition:width .25s }
+  .q { font-size:19px; font-weight:600; margin:0 0 16px; min-height:58px }
+  .opts { display:grid; gap:9px }
+  .opt { text-align:left; border:2px solid var(--line); background:#fff; border-radius:12px; padding:11px 14px; font-size:15px; cursor:pointer; font-family:inherit; color:var(--ink) }
+  .opt:hover, .opt:focus-visible { border-color:var(--teal); outline:none }
+  .meter { display:flex; gap:4px; margin:10px 0 16px }
+  .meter i { flex:1; height:10px; border-radius:5px; background:var(--line) }
+  .meter i.f { background:var(--teal) }
+  .recs { display:grid; gap:10px; margin:12px 0 }
+  .rec { display:flex; gap:12px; align-items:center; border:1px solid var(--line); border-radius:12px; padding:10px }
+  .rec .sw { width:46px; height:46px; border-radius:10px; flex:none }
+  .rec div { flex:1; font-size:14px }
+  .small { font-size:13px; color:var(--muted) }
+  .drawer { position:fixed; top:0; right:0; height:100%; width:min(380px,100%); background:#fff; z-index:20; box-shadow:-10px 0 40px #0002; transform:translateX(105%); transition:transform .25s; display:flex; flex-direction:column }
+  .drawer.open { transform:none }
+  .drawer header { padding:18px 20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center }
+  .items { flex:1; overflow:auto; padding:10px 20px }
+  .it { display:flex; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line) }
+  .it .sw { width:42px; height:42px; border-radius:8px; flex:none }
+  .it div { flex:1; font-size:14px }
+  .rm { background:none; border:0; color:#b4553a; cursor:pointer; font-size:13px }
+  .drawer footer { padding:16px 20px; border-top:1px solid var(--line) }
+  footer.site { border-top:1px solid var(--line); margin-top:30px; padding:26px 0 40px; color:var(--muted); font-size:14px }
+  .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:10px; font-size:14px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:30 }
+  .toast.on { opacity:1 }
+  @media (max-width:760px) { .hero { grid-template-columns:1fr; padding-top:30px } .art { display:none } .nav a.l { display:none } }
+</style>
+</head>
+<body>
+<div class="demo">Concept demo for a freelance proposal. Sample brand name, products and prices. The quizzes are reflection tools, not a diagnosis.</div>
+
+<nav><div class="nav">
+  <a class="logo" href="#top"><i></i>Neuro Nook</a>
+  <a class="l" href="#quizzes">Quizzes</a>
+  <a class="l" href="#shop">Shop</a>
+  <a class="l" href="#resources">Resources</a>
+  <button class="cartbtn" id="cartBtn">Cart <b id="cartN">0</b></button>
+</div></nav>
+
+<div class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <h1>Tools for brains that work <em>a little differently</em></h1>
+      <p>Short self-reflection quizzes, plain-language guides and printable planners for ADHD and autistic adults. No jargon, no judgement.</p>
+      <a class="btn" href="#quizzes">Take a 3-minute quiz</a>
+      <a class="btn ghost" href="#shop" style="margin-left:8px">Browse the shop</a>
+    </div>
+    <div class="art" aria-hidden="true">
+      <span style="width:58%;height:68%;left:-8%;top:-12%;background:var(--teal)"></span>
+      <span style="width:44%;height:52%;right:-6%;top:14%;background:var(--peach)"></span>
+      <span style="width:36%;height:42%;left:28%;bottom:-10%;background:var(--sun)"></span>
+    </div>
+  </div>
+
+  <section id="quizzes">
+    <h2>Self-reflection quizzes</h2>
+    <p class="lead">Each one takes a few minutes. Your answers stay in your browser, and you get resource suggestions at the end.</p>
+    <div class="grid" id="quizGrid"></div>
+  </section>
+
+  <section id="shop">
+    <h2>Digital downloads</h2>
+    <p class="lead">Instant PDF downloads after checkout. Print them or use them on a tablet.</p>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="shopGrid"></div>
+  </section>
+
+  <section id="resources">
+    <h2>Free resources</h2>
+    <p class="lead">Guides written in plain language. Each one links to the tools that go with it.</p>
+    <div class="grid" id="resGrid"></div>
+  </section>
+
+  <div class="note">The quizzes on this site are for self-reflection only. They are not a medical or psychological assessment. If you think you may have ADHD or be autistic, a qualified professional can give you a proper evaluation.</div>
+
+  <footer class="site">Neuro Nook (sample name) · Built as a concept demo · Payments in the real build go through Razorpay or Stripe, and the download link is emailed automatically.</footer>
+</div>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <header><strong>Your cart</strong><button class="x" id="closeCart" aria-label="Close cart">×</button></header>
+  <div class="items" id="items"></div>
+  <footer>
+    <div class="row" style="margin-bottom:12px"><span>Total</span><span class="price" id="total">₹0</span></div>
+    <button class="btn" style="width:100%" id="checkout">Checkout</button>
+  </footer>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  { id:'planner', name:'Daily ADHD Planner', cat:'Planners', price:299, c1:'#2f7d74', c2:'#5bb3a8', desc:'Undated daily pages with a "top 3" box, a brain-dump area and time blocks you can actually stick to.' },
+  { id:'sprint', name:'Focus Sprint Workbook', cat:'Workbooks', price:399, c1:'#d9734b', c2:'#f0a37a', desc:'Twenty short focus sprints with reward tracking. Built around 15 to 25 minute work blocks.' },
+  { id:'checklist', name:'Executive Function Checklists', cat:'Templates', price:199, c1:'#3c5a99', c2:'#7d9ad6', desc:'Morning, leaving-the-house, laundry, bills and weekly reset checklists in one pack.' },
+  { id:'sensory', name:'Sensory Comfort Guide', cat:'Guides', price:349, c1:'#7a5aa6', c2:'#b59ad9', desc:'Map your sensory triggers and build a calm kit for home, work and travel.' },
+  { id:'burnout', name:'Burnout Recovery Workbook', cat:'Workbooks', price:449, c1:'#b8862b', c2:'#f4c95d', desc:'Spot the early signs, plan rest that works for you and rebuild energy step by step.' },
+  { id:'routine', name:'Routine Builder Templates', cat:'Templates', price:249, c1:'#2d6b8f', c2:'#69aed4', desc:'Drag-and-drop style routine cards for mornings, evenings and weekends.' },
+  { id:'social', name:'Social Energy Planner', cat:'Planners', price:299, c1:'#a4506b', c2:'#e08aa6', desc:'Plan social events around your energy, with recovery time built in.' },
+  { id:'bundle', name:'Starter Bundle (4 items)', cat:'Bundles', price:899, c1:'#22313a', c2:'#56707f', desc:'Planner, checklists, routine templates and the sprint workbook. Saves ₹247.' }
+];
+const scale = ['Never','Rarely','Sometimes','Often','Very often'];
+const quizzes = [
+  { id:'attention', title:'How does your attention work day to day?', tag:'ADHD traits', mins:3, type:'scale',
+    qs:['I lose track of what I was doing when something else catches my eye.','I put off tasks until the deadline is very close.','I misplace things I use every day, like keys or my phone.','Waiting in a queue or a slow meeting feels hard to sit through.','I start projects with a lot of energy and leave them half done.','I forget appointments unless I set several reminders.','I interrupt people or finish their sentences without meaning to.','I can focus for hours on something I find interesting and forget to eat.','Getting started on boring tasks feels physically hard.','My desk, bag or phone is cluttered even after I tidy it.'],
+    bands:[[0,13,'Your answers show few day-to-day attention struggles. You might still find the checklists handy for busy weeks.',['checklist','routine']],[14,26,'Some of these patterns show up for you regularly. Structure tools that are quick to set up tend to help most.',['planner','checklist','sprint']],[27,40,'Many of these patterns show up often for you. Tools built around short sprints and external reminders may take a lot of pressure off. You could also talk to a professional if these things affect your work or relationships.',['sprint','planner','bundle']]] },
+  { id:'sensory', title:'Sensory and social energy check', tag:'Autistic traits', mins:3, type:'scale',
+    qs:['Bright lights, strong smells or certain fabrics bother me more than they seem to bother others.','I need quiet time alone after social events.','Unexpected changes to my plans throw off my whole day.','I prefer clear, direct instructions over hints.','Background noise makes it hard for me to follow a conversation.','I have deep interests I could talk about for hours.','I rehearse conversations or phone calls before I have them.','Small talk feels tiring or confusing.'],
+    bands:[[0,10,'Your answers show low sensory and social load right now. The routine templates can still help on stressful weeks.',['routine']],[11,21,'Sensory input and social energy affect you a fair amount. Planning recovery time around busy days may help.',['social','sensory']],[22,32,'Sensory input and social situations take a lot of energy for you. A calm kit and an energy-aware planner are good places to start. A professional can help if you want to understand this more.',['sensory','social','burnout']]] },
+  { id:'planner', title:'Which planner fits the way you work?', tag:'Tool finder', mins:1, type:'pick',
+    qs:[['When do you usually plan your day?',[['The night before','planner'],['In the morning','planner'],['I don\'t, I just react','checklist'],['Only when things pile up','sprint']]],
+        ['What derails you most?',[['Forgetting small steps','checklist'],['Starting tasks','sprint'],['Running out of energy','burnout'],['Too many social plans','social']]],
+        ['How do you like your tools?',[['Paper, printed out','planner'],['On a tablet','routine'],['Simple lists','checklist'],['Short challenges','sprint']]]] }
+];
+const articles = [
+  { t:'Why "just make a list" doesn\'t work (and what does)', tag:'Productivity', p:'Lists fail when they have no order and no start time. Here is a three-box method that fixes both.', recs:['planner','checklist'] },
+  { t:'Body doubling: getting things done with someone nearby', tag:'Focus', p:'Working next to another person, even on a video call, makes starting easier for many ADHD adults.', recs:['sprint'] },
+  { t:'Planning a calm week when your calendar is full', tag:'Energy', p:'Spread demanding events out and protect recovery time before you need it.', recs:['social','routine'] },
+  { t:'Spotting burnout early', tag:'Wellbeing', p:'Five early signs that are easy to miss, and small changes to make when you notice them.', recs:['burnout'] }
+];
+
+const $ = s => document.querySelector(s);
+const byId = id => products.find(p => p.id === id);
+const inr = n => '₹' + n.toLocaleString('en-IN');
+const grad = p => `linear-gradient(135deg, ${p.c1}, ${p.c2})`;
+let cart = JSON.parse(localStorage.getItem('nn_cart') || '[]');
+let cat = 'All';
+
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); }
+
+function renderQuizzes() {
+  $('#quizGrid').innerHTML = quizzes.map(q => `<div class="card"><span class="pill">${q.tag} · ${q.mins} min</span><h3>${q.title}</h3><p>${q.type === 'scale' ? q.qs.length + ' statements, rate how often each one is true for you.' : 'Three quick questions, one recommendation.'}</p><button class="btn" data-quiz="${q.id}">Start</button></div>`).join('');
+}
+function renderShop() {
+  const cats = ['All', ...new Set(products.map(p => p.cat))];
+  $('#chips').innerHTML = cats.map(c => `<button class="chip${c === cat ? ' on' : ''}" data-cat="${c}">${c}</button>`).join('');
+  $('#shopGrid').innerHTML = products.filter(p => cat === 'All' || p.cat === cat).map(p => `<div class="card"><div class="cover" style="background:${grad(p)}">${p.name}</div><span class="pill">${p.cat} · PDF</span><p style="margin-top:6px">${p.desc}</p><div class="row"><span class="price">${inr(p.price)}</span><button class="btn" data-add="${p.id}">${cart.includes(p.id) ? 'In cart ✓' : 'Add to cart'}</button></div></div>`).join('');
+}
+function renderRes() {
+  $('#resGrid').innerHTML = articles.map((a, i) => `<div class="card"><span class="pill">${a.tag}</span><h3>${a.t}</h3><p>${a.p}</p><button class="btn ghost" data-art="${i}">Read</button></div>`).join('');
+}
+function renderCart() {
+  localStorage.setItem('nn_cart', JSON.stringify(cart));
+  $('#cartN').textContent = cart.length;
+  $('#items').innerHTML = cart.length ? cart.map(id => { const p = byId(id); return `<div class="it"><span class="sw" style="background:${grad(p)}"></span><div><b>${p.name}</b><br>${inr(p.price)}</div><button class="rm" data-rm="${id}">Remove</button></div>`; }).join('') : '<p class="small">Your cart is empty.</p>';
+  $('#total').textContent = inr(cart.reduce((s, id) => s + byId(id).price, 0));
+  renderShop();
+}
+function add(id) { if (!cart.includes(id)) { cart.push(id); renderCart(); toast(byId(id).name + ' added'); } }
+
+function recBlock(ids) {
+  return `<div class="recs">${ids.map(id => { const p = byId(id); return `<div class="rec"><span class="sw" style="background:${grad(p)}"></span><div><b>${p.name}</b><br><span class="small">${inr(p.price)} · ${p.cat}</span></div><button class="btn" data-add="${id}">${cart.includes(id) ? '✓' : 'Add'}</button></div>`; }).join('')}</div>`;
+}
+function openQuiz(id) {
+  const q = quizzes.find(x => x.id === id); let i = 0; const ans = [];
+  const body = $('#dlgBody');
+  const step = () => {
+    const n = q.qs.length;
+    if (i >= n) return result();
+    const isScale = q.type === 'scale';
+    const text = isScale ? q.qs[i] : q.qs[i][0];
+    const opts = isScale ? scale.map((s, v) => [s, v]) : q.qs[i][1];
+    body.innerHTML = `<button class="x" data-close>×</button><span class="pill">${q.tag}</span><div class="bar"><i style="width:${i / n * 100}%"></i></div><div class="small">Question ${i + 1} of ${n}</div><p class="q">${text}</p><div class="opts">${opts.map((o, k) => `<button class="opt" data-a="${k}">${o[0]}</button>`).join('')}</div>${i ? '<p><button class="opt" style="border:0;padding:6px 0" data-back>← Back</button></p>' : ''}`;
+    body.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { ans[i] = opts[+b.dataset.a][1]; i++; step(); });
+    const bk = body.querySelector('[data-back]'); if (bk) bk.onclick = () => { i--; step(); };
+    body.querySelector('.opt')?.focus();
+  };
+  const result = () => {
+    let html;
+    if (q.type === 'scale') {
+      const score = ans.reduce((a, b) => a + b, 0), max = q.qs.length * 4;
+      const band = q.bands.find(b => score >= b[0] && score <= b[1]);
+      const filled = Math.round(score / max * 10);
+      html = `<h2>Your reflection</h2><div class="small">Score ${score} of ${max}</div><div class="meter">${Array.from({ length: 10 }, (_, k) => `<i class="${k < filled ? 'f' : ''}"></i>`).join('')}</div><p>${band[2]}</p><b>Suggested for you</b>${recBlock(band[3])}`;
+    } else {
+      const tally = {}; ans.forEach(a => tally[a] = (tally[a] || 0) + 1);
+      const best = Object.keys(tally).sort((a, b) => tally[b] - tally[a]);
+      html = `<h2>Your best fit</h2><p>Based on your answers, start with the <b>${byId(best[0]).name}</b>.</p>${recBlock(best.slice(0, 2))}`;
+    }
+    body.innerHTML = `<button class="x" data-close>×</button>${html}<p class="small">This is a self-reflection tool, not a diagnosis.</p><button class="btn ghost" data-retake>Retake</button>`;
+    body.querySelector('[data-retake]').onclick = () => { i = 0; ans.length = 0; step(); };
+  };
+  step(); $('#dlg').showModal();
+}
+function openArticle(i) {
+  const a = articles[i];
+  $('#dlgBody').innerHTML = `<button class="x" data-close>×</button><span class="pill">${a.tag}</span><h2>${a.t}</h2><p>${a.p}</p><p class="small">In the full site this is a full article managed from the admin panel or a CMS.</p><b>Tools that go with this guide</b>${recBlock(a.recs)}`;
+  $('#dlg').showModal();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.quiz) openQuiz(t.dataset.quiz);
+  else if (t.dataset.add) { add(t.dataset.add); if (t.closest('.rec')) t.textContent = '✓'; }
+  else if (t.dataset.cat) { cat = t.dataset.cat; renderShop(); }
+  else if (t.dataset.art) openArticle(+t.dataset.art);
+  else if (t.dataset.rm) { cart = cart.filter(x => x !== t.dataset.rm); renderCart(); }
+  else if ('close' in t.dataset) $('#dlg').close();
+});
+$('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') e.target.close(); });
+$('#cartBtn').onclick = () => $('#drawer').classList.add('open');
+$('#closeCart').onclick = () => $('#drawer').classList.remove('open');
+$('#checkout').onclick = () => cart.length ? toast('Demo: the real site opens Razorpay/Stripe checkout here') : toast('Your cart is empty');
+
+renderQuizzes(); renderRes(); renderCart();
+</script>
+</body>
+</html>
